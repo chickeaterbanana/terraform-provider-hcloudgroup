@@ -40,7 +40,7 @@ jobs:
       # golangci-lint v2 config schema (".golangci.yml: version: \"2\"").
       # Earlier action versions silently fail to parse the config and
       # exit non-zero.
-      - uses: golangci/golangci-lint-action@1e7e51e771db61008b38414a730f564565cf7c20 # v9
+      - uses: golangci/golangci-lint-action@82606bf257cbaff209d206a39f5134f0cfbfd2ee # v9
         with:
           version: v2.4.0
 
@@ -54,7 +54,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - uses: goreleaser/goreleaser-action@1a80836c5c9d9e5755a25cb59ec6f45a3b5f41a8 # v7
+      - uses: goreleaser/goreleaser-action@5daf1e915a5f0af01ddbcd89a43b8061ff4f1a89 # v7
         with:
           version: "~> v2"
           args: build --snapshot --clean
@@ -328,7 +328,7 @@ jobs:
       # (mod_timestamp + -trimpath + deterministic ldflags) makes the
       # published binaries bit-identical to what smoke validated, modulo
       # the snapshot-vs-tag main.version string.
-      - uses: goreleaser/goreleaser-action@1a80836c5c9d9e5755a25cb59ec6f45a3b5f41a8 # v7
+      - uses: goreleaser/goreleaser-action@5daf1e915a5f0af01ddbcd89a43b8061ff4f1a89 # v7
         with:
           version: "~> v2"
           args: release --clean
